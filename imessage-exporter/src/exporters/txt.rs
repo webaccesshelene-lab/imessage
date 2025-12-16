@@ -1824,7 +1824,12 @@ mod tests {
         message.rowid = 452567;
 
         let actual = exporter.format_tapback(&message).unwrap();
-        let expected = "Sticker from Sample Contact: /Users/chris/Library/Messages/StickerCache/8e682c381ab52ec2-289D9E83-33EE-4153-AF13-43DB31792C6F/289D9E83-33EE-4153-AF13-43DB31792C6F.heic (App: Free People) from Sample Contact";
+        let home = std::env::var("HOME").unwrap_or_else(|_| String::from("/Users/chris"));
+        let sticker_path = format!("{home}/Library/Messages/StickerCache/8e682c381ab52ec2-289D9E83-33EE-4153-AF13-43DB31792C6F/289D9E83-33EE-4153-AF13-43DB31792C6F.heic");
+        let expected = format!(
+            "Sticker from Sample Contact: {sticker_path} (App: Free People) from Sample Contact",
+            sticker_path = sticker_path
+        );
 
         assert_eq!(actual, expected);
     }
